@@ -49,32 +49,54 @@
 
 `plugins/AchievementReward/config.yml`
 
+**每个原版成就按难度单独分配秋币数额**，总计约 **800,000 秋币**。精确匹配优先于通配符兜底。
+
 ```yaml
-# 通配符匹配 (* 匹配任意字符序列)
-# 精确匹配优先于通配符，通配符按顺序首命中即止
+# 难度分级:
+#   入门 (Trivial)  :    500 ~ 1,000   — 初期必经之路
+#   简单 (Easy)     :  2,000 ~ 3,000   — 简单操作
+#   普通 (Medium)   :  4,000 ~ 6,000   — 一定挑战
+#   困难 (Hard)     :  8,000 ~ 15,000  — 较高难度
+#   极难 (Very Hard): 16,000 ~ 28,000  — 终局/全收集
+
 rewards:
-  "minecraft:story/*":
-    commands:
-      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  # Story / 故事 (15 个) — ~67,000 秋币
+  "minecraft:story/mine_stone":           # 石器时代 — 入门 500
+  "minecraft:story/upgrade_tools":       # 获得升级 — 入门 500
+  "minecraft:story/smelt_iron":           # 来硬的 — 简单 2,000
+  "minecraft:story/mine_diamond":         # 钻石！ — 普通 6,000
+  "minecraft:story/enter_the_nether":     # 我们需要再深入些 — 普通 6,000
+  "minecraft:story/cure_zombie_villager": # 僵尸医生 — 困难 12,000
+  "minecraft:story/enter_the_end":        # 结束了？ — 困难 12,000
+  # ... 全部 15 个 Story 成就独立配置
 
-  "minecraft:nether/*":
-    commands:
-      - "ply give %player% eternal 8000 完成成就: %advancement_name%"
+  # Nether / 下界 (23 个) — ~224,000 秋币
+  "minecraft:nether/uneasy_alliance":     # 脆弱的同盟 — 极难 18,000
+  "minecraft:nether/create_full_beacon":  # 信标工程师 — 极难 24,000
+  "minecraft:nether/all_effects":         # 为什么会变成这样呢 — 极难 28,000
+  # ... 全部 23 个 Nether 成就独立配置
 
-  "minecraft:end/*":
-    commands:
-      - "ply give %player% eternal 28000 完成成就: %advancement_name%"
+  # The End / 终末 (8 个) — ~82,500 秋币
+  "minecraft:end/kill_dragon":            # 解放末地 — 极难 26,000
+  "minecraft:end/elytra":                 # 天空即为极限 — 困难 15,000
+  # ... 全部 8 个 End 成就独立配置
 
-  "minecraft:adventure/*":
-    commands:
-      - "ply give %player% eternal 14000 完成成就: %advancement_name%"
+  # Adventure / 冒险 (43 个) — ~252,000 秋币
+  "minecraft:adventure/adventuring_time":      # 探索的时光 — 极难 24,000
+  "minecraft:adventure/kill_all_mobs":          # 资深怪物猎人 — 极难 20,000
+  "minecraft:adventure/trim_with_all_exclusive_armor_patterns": # 匠心独具 — 极难 20,000
+  # ... 全部 43 个 Adventure 成就独立配置
 
-  "minecraft:husbandry/*":
-    commands:
-      - "ply give %player% eternal 4000 完成成就: %advancement_name%"
+  # Husbandry / 农牧 (29 个) — ~169,000 秋币
+  "minecraft:husbandry/breed_all_animals":     # 成双成对 — 极难 20,000
+  "minecraft:husbandry/balanced_diet":         # 均衡饮食 — 极难 16,000
+  # ... 全部 29 个 Husbandry 成就独立配置
+
+  # 通配符兜底 (未单独列出的成就统一匹配)
+  "minecraft:adventure/*": ...
 ```
 
-**匹配优先级**: 精确匹配 > 通配符匹配（按配置文件顺序）
+**匹配优先级**: 精确匹配 > 通配符匹配（按配置文件顺序）。完整配置见仓库内 `src/config.yml`。
 
 ## GUI 成就面板
 
@@ -92,15 +114,22 @@ rewards:
 - 秋币奖励数额（自动解析配置中的金额）
 - 底部翻页箭头 + 返回按钮
 
-## 原版成就覆盖
+## 原版成就覆盖与秋币分配
 
-| 标签页 | 通配符 | 成就数 | 难度 |
-|--------|--------|--------|------|
-| 故事 Story | `minecraft:story/*` | ~15 | 简单 |
-| 下界 Nether | `minecraft:nether/*` | ~21 | 中等 |
-| 终末 The End | `minecraft:end/*` | ~8 | 困难 |
-| 冒险 Adventure | `minecraft:adventure/*` | ~38 | 中高 |
-| 农牧 Husbandry | `minecraft:husbandry/*` | ~24 | 简单 |
+| 标签页 | 成就数 | 秋币总额 | 难度范围 |
+|--------|--------|----------|----------|
+| 故事 Story | 15 | ~67,000 | 500 ~ 12,000 |
+| 下界 Nether | 23 | ~224,000 | 2,000 ~ 28,000 |
+| 终末 The End | 8 | ~82,500 | 2,500 ~ 26,000 |
+| 冒险 Adventure | 43 | ~252,000 | 500 ~ 24,000 |
+| 农牧 Husbandry | 29 | ~169,000 | 500 ~ 20,000 |
+| **总计** | **118** | **~800,000** | — |
+
+每个成就按其实质难度单独定价，例如：
+- 入门级「石器时代」「怪物猎人」→ 500 秋币
+- 简单级「来硬的」「整装上阵」→ 2,000 秋币
+- 困难级「僵尸医生」「带信标回家」→ 12,000~15,000 秋币
+- 极难级「为什么会变成这样呢」→ 28,000 秋币
 
 > `minecraft:recipes/*`（合成配方解锁，数百条）默认不纳入，可手动添加。
 
@@ -138,6 +167,13 @@ cd out && jar cf AchievementReward.jar com plugin.yml config.yml
 ---
 
 ## 更新日志
+
+### v1.1.0 (2026-06-01)
+
+- **全部 118 个成就按难度单独定价**，不再使用大类通配符
+- 秋币数额五级细分：入门(500~1,000) / 简单(2,000~3,000) / 普通(4,000~6,000) / 困难(8,000~15,000) / 极难(16,000~28,000)
+- 总计精确分配约 800,000 秋币
+- 通配符兜底规则保留，未单独列出的成就仍可匹配
 
 ### v1.0.0 (2026-05-26)
 

@@ -1,44 +1,461 @@
 # Achievement Reward Plugin Configuration
 #
-# Supports wildcard patterns (*) to match multiple advancements.
-# First exact match wins, then wildcard patterns are checked in order.
+# 每个原版成就按难度单独分配秋币数额，总计约 800,000 秋币。
 #
-# Placeholders:
-#   %player%          - Player name
-#   %advancement%     - Full advancement key (minecraft:story/mine_stone)
-#   %advancement_name% - Human-readable name
+# 难度分级:
+#   入门 (Trivial)  :    500 ~ 1,000   — 初期必经之路
+#   简单 (Easy)     :  2,000 ~ 3,000   — 简单操作
+#   普通 (Medium)   :  4,000 ~ 6,000   — 一定挑战
+#   困难 (Hard)     :  8,000 ~ 15,000  — 较高难度
+#   极难 (Very Hard): 16,000 ~ 28,000  — 终局/全收集
 #
-# Commands: /achreward add|remove|list|reload|test
+# Placeholders: %player%  %advancement%  %advancement_name%
+# Commands: /achreward add|remove|list|reload|test|gui
 
-# Reward amounts by difficulty tier:
-#   Story:    14 adv × 2,000 秋币 =  28,000
-#   Husbandry: 12 adv × 4,000 秋币 =  48,000
-#   Nether:    17 adv × 8,000 秋币 = 136,000
-#   Adventure: 24 adv × 14,000 秋币 = 336,000
-#   End:        9 adv × 28,000 秋币 = 252,000
-#   Total: ~800,000 秋币
 rewards:
-  # ====== Story - Easy (2,000 秋币/个) ======
-  "minecraft:story/*":
+
+  # ============================================================
+  #  Story / 故事 (15 个成就) — 总计约 66,200 秋币
+  # ============================================================
+
+  # --- 入门 (初期必经之路) ---
+  "minecraft:story/mine_stone":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+  "minecraft:story/upgrade_tools":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+
+  # --- 简单 ---
+  "minecraft:story/smelt_iron":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:story/obtain_armor":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:story/lava_bucket":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:story/iron_tools":
+    commands:
+      - "ply give %player% eternal 2500 完成成就: %advancement_name%"
+
+  # --- 普通 ---
+  "minecraft:story/deflect_arrow":
+    commands:
+      - "ply give %player% eternal 4500 完成成就: %advancement_name%"
+  "minecraft:story/form_obsidian":
+    commands:
+      - "ply give %player% eternal 4500 完成成就: %advancement_name%"
+  "minecraft:story/mine_diamond":
+    commands:
+      - "ply give %player% eternal 6000 完成成就: %advancement_name%"
+  "minecraft:story/enter_the_nether":
+    commands:
+      - "ply give %player% eternal 6000 完成成就: %advancement_name%"
+  "minecraft:story/enchant_item":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:story/shiny_gear":
+    commands:
+      - "ply give %player% eternal 3000 完成成就: %advancement_name%"
+
+  # --- 困难 ---
+  "minecraft:story/follow_ender_eye":
+    commands:
+      - "ply give %player% eternal 8000 完成成就: %advancement_name%"
+  "minecraft:story/cure_zombie_villager":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+  "minecraft:story/enter_the_end":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+
+
+  # ============================================================
+  #  Nether / 下界 (23 个成就) — 总计约 224,000 秋币
+  # ============================================================
+
+  # --- 简单 ---
+  "minecraft:nether/obtain_crying_obsidian":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:nether/distract_piglin":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:nether/ride_strider":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:nether/brew_potion":
     commands:
       - "ply give %player% eternal 2000 完成成就: %advancement_name%"
 
-  # ====== Husbandry - Easy-Medium (4,000 秋币/个) ======
-  "minecraft:husbandry/*":
+  # --- 普通 ---
+  "minecraft:nether/find_bastion":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:nether/find_fortress":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:nether/loot_bastion":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:nether/use_lodestone":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:nether/obtain_blaze_rod":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:nether/charge_respawn_anchor":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:nether/ride_strider_in_overworld_lava":
     commands:
       - "ply give %player% eternal 4000 完成成就: %advancement_name%"
-
-  # ====== Nether - Medium (8,000 秋币/个) ======
-  "minecraft:nether/*":
+  "minecraft:nether/fast_travel":
     commands:
       - "ply give %player% eternal 8000 完成成就: %advancement_name%"
 
-  # ====== Adventure - Medium-Hard (14,000 秋币/个) ======
-  "minecraft:adventure/*":
+  # --- 困难 ---
+  "minecraft:nether/return_to_sender":
     commands:
-      - "ply give %player% eternal 14000 完成成就: %advancement_name%"
+      - "ply give %player% eternal 10000 完成成就: %advancement_name%"
+  "minecraft:nether/obtain_ancient_debris":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+  "minecraft:nether/get_wither_skull":
+    commands:
+      - "ply give %player% eternal 10000 完成成就: %advancement_name%"
+  "minecraft:nether/netherite_armor":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+  "minecraft:nether/create_beacon":
+    commands:
+      - "ply give %player% eternal 15000 完成成就: %advancement_name%"
+  "minecraft:nether/all_potions":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+  "minecraft:nether/explore_nether":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
 
-  # ====== The End - Hard (28,000 秋币/个) ======
-  "minecraft:end/*":
+  # --- 极难 ---
+  "minecraft:nether/uneasy_alliance":
+    commands:
+      - "ply give %player% eternal 18000 完成成就: %advancement_name%"
+  "minecraft:nether/create_full_beacon":
+    commands:
+      - "ply give %player% eternal 24000 完成成就: %advancement_name%"
+  "minecraft:nether/all_effects":
     commands:
       - "ply give %player% eternal 28000 完成成就: %advancement_name%"
+  "minecraft:nether/summon_wither":
+    commands:
+      - "ply give %player% eternal 18000 完成成就: %advancement_name%"
+
+
+  # ============================================================
+  #  The End / 终末 (8 个成就) — 总计约 82,500 秋币
+  # ============================================================
+
+  # --- 简单 ---
+  "minecraft:end/dragon_egg":
+    commands:
+      - "ply give %player% eternal 3000 完成成就: %advancement_name%"
+  "minecraft:end/enter_end_gateway":
+    commands:
+      - "ply give %player% eternal 2500 完成成就: %advancement_name%"
+
+  # --- 普通 ---
+  "minecraft:end/dragon_breath":
+    commands:
+      - "ply give %player% eternal 6000 完成成就: %advancement_name%"
+  "minecraft:end/find_end_city":
+    commands:
+      - "ply give %player% eternal 8000 完成成就: %advancement_name%"
+  "minecraft:end/levitate":
+    commands:
+      - "ply give %player% eternal 6000 完成成就: %advancement_name%"
+
+  # --- 困难 ---
+  "minecraft:end/elytra":
+    commands:
+      - "ply give %player% eternal 15000 完成成就: %advancement_name%"
+  "minecraft:end/respawn_dragon":
+    commands:
+      - "ply give %player% eternal 15000 完成成就: %advancement_name%"
+
+  # --- 极难 ---
+  "minecraft:end/kill_dragon":
+    commands:
+      - "ply give %player% eternal 26000 完成成就: %advancement_name%"
+
+
+  # ============================================================
+  #  Adventure / 冒险 (43 个成就) — 总计约 252,000 秋币
+  # ============================================================
+
+  # --- 入门 (几乎必然触发) ---
+  "minecraft:adventure/kill_a_mob":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+  "minecraft:adventure/trade":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+  "minecraft:adventure/honey_block_slide":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+  "minecraft:adventure/ol_betsy":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+  "minecraft:adventure/sleep_in_bed":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+  "minecraft:adventure/shoot_arrow":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+  "minecraft:adventure/spyglass_at_parrot":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+  "minecraft:adventure/lighten_up":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+
+  # --- 简单 ---
+  "minecraft:adventure/trim_with_any_armor_pattern":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:adventure/throw_trident":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:adventure/summon_iron_golem":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:adventure/whos_the_pillager_now":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:adventure/play_jukebox_in_meadows":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:adventure/walk_on_powder_snow_with_leather_boots":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:adventure/spyglass_at_ghast":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:adventure/brush_armadillo":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:adventure/minecraft_trials_edition":
+    commands:
+      - "ply give %player% eternal 2500 完成成就: %advancement_name%"
+  "minecraft:adventure/read_power_of_chiseled_bookshelf":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+
+  # --- 普通 ---
+  "minecraft:adventure/voluntary_exile":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:adventure/avoid_vibration":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:adventure/kill_mob_near_sculk_catalyst":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:adventure/totem_of_undying":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:adventure/spyglass_at_dragon":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:adventure/revaulting":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:adventure/crafters_crafting_crafters":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:adventure/under_lock_and_key":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:adventure/blowback":
+    commands:
+      - "ply give %player% eternal 6000 完成成就: %advancement_name%"
+  "minecraft:adventure/craft_decorated_pot_using_only_sherds":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:adventure/salvage_sherd":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+
+  # --- 困难 ---
+  "minecraft:adventure/trade_at_world_height":
+    commands:
+      - "ply give %player% eternal 10000 完成成就: %advancement_name%"
+  "minecraft:adventure/lightning_rod_with_villager_no_fire":
+    commands:
+      - "ply give %player% eternal 10000 完成成就: %advancement_name%"
+  "minecraft:adventure/fall_from_world_height":
+    commands:
+      - "ply give %player% eternal 10000 完成成就: %advancement_name%"
+  "minecraft:adventure/hero_of_the_village":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+  "minecraft:adventure/two_birds_one_arrow":
+    commands:
+      - "ply give %player% eternal 8000 完成成就: %advancement_name%"
+  "minecraft:adventure/sniper_duel":
+    commands:
+      - "ply give %player% eternal 8000 完成成就: %advancement_name%"
+  "minecraft:adventure/bullseye":
+    commands:
+      - "ply give %player% eternal 10000 完成成就: %advancement_name%"
+  "minecraft:adventure/overoverkill":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+  "minecraft:adventure/heart_transplanter":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+  "minecraft:adventure/very_very_frightening":
+    commands:
+      - "ply give %player% eternal 10000 完成成就: %advancement_name%"
+  "minecraft:adventure/arbalistic":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+
+  # --- 极难 ---
+  "minecraft:adventure/kill_all_mobs":
+    commands:
+      - "ply give %player% eternal 20000 完成成就: %advancement_name%"
+  "minecraft:adventure/trim_with_all_exclusive_armor_patterns":
+    commands:
+      - "ply give %player% eternal 20000 完成成就: %advancement_name%"
+  "minecraft:adventure/adventuring_time":
+    commands:
+      - "ply give %player% eternal 24000 完成成就: %advancement_name%"
+
+
+  # ============================================================
+  #  Husbandry / 农牧 (29 个成就) — 总计约 169,000 秋币
+  # ============================================================
+
+  # --- 入门 ---
+  "minecraft:husbandry/fishy_business":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+  "minecraft:husbandry/plant_seed":
+    commands:
+      - "ply give %player% eternal 500 完成成就: %advancement_name%"
+
+  # --- 简单 ---
+  "minecraft:husbandry/safely_harvest_honey":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/breed_an_animal":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/tame_an_animal":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/wax_on":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/wax_off":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/axolotl_in_a_bucket":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/tadpole_in_a_bucket":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/make_a_sign_glow":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/ride_a_boat_with_a_goat":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/remove_wolf_armor":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+  "minecraft:husbandry/repair_wolf_armor":
+    commands:
+      - "ply give %player% eternal 3000 完成成就: %advancement_name%"
+
+  # --- 普通 ---
+  "minecraft:husbandry/allay_deliver_item_to_player":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/tactical_fishing":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/kill_axolotl_target":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/leash_all_frog_variants":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/froglights":
+    commands:
+      - "ply give %player% eternal 6000 完成成就: %advancement_name%"
+  "minecraft:husbandry/feed_snifflet":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/plant_any_sniffer_seed":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/silk_touch_nest":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/bred_all_animals":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/obtain_sniffer_egg":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/place_dried_ghast_in_water":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+
+  # --- 困难 ---
+  "minecraft:husbandry/allay_deliver_cake_to_note_block":
+    commands:
+      - "ply give %player% eternal 10000 完成成就: %advancement_name%"
+  "minecraft:husbandry/obtain_netherite_hoe":
+    commands:
+      - "ply give %player% eternal 12000 完成成就: %advancement_name%"
+
+  # --- 极难 ---
+  "minecraft:husbandry/breed_all_animals":
+    commands:
+      - "ply give %player% eternal 20000 完成成就: %advancement_name%"
+  "minecraft:husbandry/balanced_diet":
+    commands:
+      - "ply give %player% eternal 16000 完成成就: %advancement_name%"
+  "minecraft:husbandry/complete_catalogue":
+    commands:
+      - "ply give %player% eternal 16000 完成成就: %advancement_name%"
+  "minecraft:husbandry/whole_pack":
+    commands:
+      - "ply give %player% eternal 15000 完成成就: %advancement_name%"
+
+
+  # ============================================================
+  #  通配符兜底 (Wildcard Fallback)
+  #  未单独列出的成就统一按此匹配
+  # ============================================================
+  "minecraft:adventure/*":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:husbandry/*":
+    commands:
+      - "ply give %player% eternal 3000 完成成就: %advancement_name%"
+  "minecraft:story/*":
+    commands:
+      - "ply give %player% eternal 3000 完成成就: %advancement_name%"
+  "minecraft:nether/*":
+    commands:
+      - "ply give %player% eternal 5000 完成成就: %advancement_name%"
+  "minecraft:end/*":
+    commands:
+      - "ply give %player% eternal 6000 完成成就: %advancement_name%"
