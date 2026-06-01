@@ -1,0 +1,44 @@
+# Achievement Reward Plugin Configuration
+#
+# Supports wildcard patterns (*) to match multiple advancements.
+# First exact match wins, then wildcard patterns are checked in order.
+#
+# Placeholders:
+#   %player%          - Player name
+#   %advancement%     - Full advancement key (minecraft:story/mine_stone)
+#   %advancement_name% - Human-readable name
+#
+# Commands: /achreward add|remove|list|reload|test
+
+# Reward amounts by difficulty tier:
+#   Story:    14 adv × 2,000 秋币 =  28,000
+#   Husbandry: 12 adv × 4,000 秋币 =  48,000
+#   Nether:    17 adv × 8,000 秋币 = 136,000
+#   Adventure: 24 adv × 14,000 秋币 = 336,000
+#   End:        9 adv × 28,000 秋币 = 252,000
+#   Total: ~800,000 秋币
+rewards:
+  # ====== Story - Easy (2,000 秋币/个) ======
+  "minecraft:story/*":
+    commands:
+      - "ply give %player% eternal 2000 完成成就: %advancement_name%"
+
+  # ====== Husbandry - Easy-Medium (4,000 秋币/个) ======
+  "minecraft:husbandry/*":
+    commands:
+      - "ply give %player% eternal 4000 完成成就: %advancement_name%"
+
+  # ====== Nether - Medium (8,000 秋币/个) ======
+  "minecraft:nether/*":
+    commands:
+      - "ply give %player% eternal 8000 完成成就: %advancement_name%"
+
+  # ====== Adventure - Medium-Hard (14,000 秋币/个) ======
+  "minecraft:adventure/*":
+    commands:
+      - "ply give %player% eternal 14000 完成成就: %advancement_name%"
+
+  # ====== The End - Hard (28,000 秋币/个) ======
+  "minecraft:end/*":
+    commands:
+      - "ply give %player% eternal 28000 完成成就: %advancement_name%"
